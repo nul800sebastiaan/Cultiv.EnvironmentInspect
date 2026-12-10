@@ -2,7 +2,8 @@
 
 **v1 is for Umbraco v9 to v13**  
 **v2 is for Umbraco v17**  
-**v3 is for Umbraco v18+**
+**v3 is for Umbraco v18**  
+**v4 is for Umbraco v19** (.NET 11)
 
 Cultiv Environment Inspector installs a dashboard in the Settings section of Umbraco, showing you the currently applied environment values and where they are coming from.
 
@@ -144,7 +145,7 @@ For Umbraco Cloud deployments, see the [Umbraco Cloud configuration example](htt
 
 ## Contributing
 
-Contributions are welcome! See [CONTRIBUTING.md](https://github.com/nul800sebastiaan/Cultiv.EnvironmentInspect/blob/develop/v2/CONTRIBUTING.md) for development setup, coding standards, branching strategy (including working across the v2/v3 Umbraco 17/18 branch lines with a git worktree), and the release process.
+Contributions are welcome! See [CONTRIBUTING.md](https://github.com/nul800sebastiaan/Cultiv.EnvironmentInspect/blob/develop/v2/CONTRIBUTING.md) for development setup, coding standards, branching strategy (including working across the v2/v3/v4 Umbraco 17/18/19 branch lines with a git worktree), and the release process.
 
 ## License
 
