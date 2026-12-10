@@ -8,7 +8,7 @@
 
         weight: 200,
         meta: {
-            "label": "🔎 Environment",
+            "label": "Environment",
             "pathname": "environmentinspect-dashboard"
         },
         "conditions": [
