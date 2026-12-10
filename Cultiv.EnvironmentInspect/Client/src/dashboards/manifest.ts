@@ -1,4 +1,6 @@
-﻿export const manifests: Array<UmbExtensionManifest> = [
+﻿import { DASHBOARD_LABEL } from "./label.js";
+
+export const manifests: Array<UmbExtensionManifest> = [
     {
         type: 'dashboard',
         alias: 'cultiv.environmentinspect.dashboard',
@@ -8,7 +10,7 @@
 
         weight: 200,
         meta: {
-            "label": "Environment",
+            "label": DASHBOARD_LABEL,
             "pathname": "environmentinspect-dashboard"
         },
         "conditions": [
