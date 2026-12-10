@@ -518,12 +518,28 @@ jobs:
         echo "Updated .releaserc:"
         cat .releaserc
 
-    - name: Generate Release Notes Body
-      if: ${{ github.event.inputs.create_github_release != 'false' }}
+    - name: Semantic Release
+      id: semantic
+      uses: cycjimmy/semantic-release-action@v6
       env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        dry_run: false
+        extra_plugins: |
+          @semantic-release/exec
+          @semantic-release/commit-analyzer
+          @semantic-release/release-notes-generator
+          conventional-changelog-conventionalcommits
+
+    # Reuses semantic-release's own generated notes (steps.semantic.outputs.new_release_notes): a changelog built
+    # from the conventional commits since the previous release on this branch line. It must run first, because the
+    # notes only exist once semantic-release has computed the release.
+    - name: Generate Release Notes Body
+      if: ${{ steps.semantic.outputs.new_release_published == 'true' && github.event.inputs.create_github_release != 'false' }}
+      env:
         BRANCH_NAME: ${{ github.ref_name }}
         MYGET_CONFIGURED: ${{ secrets.MYGET_API_KEY != '' }}
+        RELEASE_NOTES: ${{ steps.semantic.outputs.new_release_notes }}
       run: |
         # Check if this is a feature or hotfix branch test release
         if [[ "$BRANCH_NAME" == hotfix/* ]] || [[ "$BRANCH_NAME" == feature/* ]]; then
@@ -547,33 +563,6 @@ jobs:
         dotnet add package Cultiv.EnvironmentInspect --version ${{ needs.setup.outputs.semver }}
         ```
         EOF
-          
-          # Find the previous nuget.org release tag using git tags directly
-          echo "" >> release_body.md
-          echo "---" >> release_body.md
-          echo "" >> release_body.md
-          
-          # Get the previous stable or beta tag (these are the ones published to nuget.org)
-          CURRENT_TAG="v${{ needs.setup.outputs.semver }}"
-          if [[ "${{ needs.setup.outputs.semver }}" == *"-beta."* ]]; then
-            # Beta release: compare against previous stable or beta tag
-            LAST_NUGET_TAG=$(git tag --sort=-version:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$' | grep -v "^${CURRENT_TAG}$" | head -n1)
-          else
-            # Stable release: compare against previous stable tag
-            LAST_NUGET_TAG=$(git tag --sort=-version:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | grep -v "^${CURRENT_TAG}$" | head -n1)
-          fi
-          
-          if [[ -n "$LAST_NUGET_TAG" ]]; then
-            echo "## What's Changed (since $LAST_NUGET_TAG)" >> release_body.md
-            echo "" >> release_body.md
-            # Get GitHub-generated notes and strip the "## What's Changed" header
-            gh api repos/${{ github.repository }}/releases/generate-notes -F tag_name="v${{ needs.setup.outputs.semver }}" -F previous_tag_name="$LAST_NUGET_TAG" --jq .body | sed '/^## What'"'"'s Changed$/d' >> release_body.md
-          else
-            echo "## What's Changed" >> release_body.md
-            echo "" >> release_body.md
-            # Get GitHub-generated notes and strip the "## What's Changed" header
-            gh api repos/${{ github.repository }}/releases/generate-notes -F tag_name="v${{ needs.setup.outputs.semver }}" --jq .body | sed '/^## What'"'"'s Changed$/d' >> release_body.md
-          fi
         else
           # Not publishing to nuget.org - show alternative sources
           echo "## Installation" > release_body.md
@@ -600,18 +589,7 @@ jobs:
           fi
         fi
 
-    - name: Semantic Release
-      id: semantic
-      uses: cycjimmy/semantic-release-action@v6
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      with:
-        dry_run: false
-        extra_plugins: |
-          @semantic-release/exec
-          @semantic-release/commit-analyzer
-          @semantic-release/release-notes-generator
-          conventional-changelog-conventionalcommits
+        printf '\n%s\n' "$RELEASE_NOTES" | sed '/^#\+ \[/d' >> release_body.md
 
     - name: Update GitHub Release with Custom Notes
       if: ${{ steps.semantic.outputs.new_release_published == 'true' && github.event.inputs.create_github_release != 'false' }}
