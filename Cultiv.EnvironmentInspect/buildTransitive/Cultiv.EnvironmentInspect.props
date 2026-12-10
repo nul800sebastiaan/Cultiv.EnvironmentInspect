@@ -1,5 +1,5 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-	<Import Project="..\buildMultiTargeting\Cultiv.EnvironmentInspect.props" />
+	<Import Project="..\buildMultiTargeting\Cultiv.EnvironmentInspect.props" Condition="Exists('$(MSBuildThisFileDirectory)..\buildMultiTargeting\Cultiv.EnvironmentInspect.props')" />
 	<ItemGroup>
 		<UmbracoJsonSchemaFiles Include="$(MSBuildThisFileDirectory)..\appsettings-schema.Cultiv.EnvironmentInspect.json" Weight="-50" />
 	</ItemGroup>
