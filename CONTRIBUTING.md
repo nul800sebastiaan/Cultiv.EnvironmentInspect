@@ -180,14 +180,15 @@ git push -u origin feature/v2/my-new-feature
 # Create a pull request to develop/v2
 ```
 
-### Umbraco 17/18 branch lines (v2/v3) and git worktrees
+### Umbraco 17/18/19 branch lines (v2/v3/v4) and git worktrees
 
-This repo supports two Umbraco CMS majors from parallel branch lines:
+This repo supports three Umbraco CMS majors from parallel branch lines:
 
 - `develop/v2` / `release/v2` — targets Umbraco CMS 17. **All new feature and bugfix development happens here** (everything above in this section applies to it).
 - `develop/v3` / `release/v3` — targets Umbraco CMS 18. This line is merge-only — never branch a feature or hotfix directly off it; changes only arrive there via `git merge develop/v2` (never `git cherry-pick`, so the same change doesn't get re-flagged as a conflict on every later merge).
+- `develop/v4` / `release/v4` — targets Umbraco CMS 19 on .NET 11. Merge-only like v3, and it receives changes from `develop/v3` (`git merge develop/v3`), so the chain is v2 → v3 → v4. Use a worktree for it too (e.g. `../Cultiv.EnvironmentInspect-v4`).
 
-Switching between `develop/v2` and `develop/v3` with a plain `git checkout` in one working copy leaves stale artifacts behind: `node_modules` installed against the wrong `@umbraco-cms/backoffice` version, `bin`/`obj` build output from the other major, and a local runtime database migrated by the wrong Umbraco major (which then refuses to boot at all). A [git worktree](https://git-scm.com/docs/git-worktree) avoids this entirely — it gives `develop/v3` its own working directory and build artifacts while still sharing the same repository history as your existing clone, so nothing needs re-downloading.
+Switching between `develop/v2`, `develop/v3` and `develop/v4` with a plain `git checkout` in one working copy leaves stale artifacts behind: `node_modules` installed against the wrong `@umbraco-cms/backoffice` version, `bin`/`obj` build output from the other major, and a local runtime database migrated by the wrong Umbraco major (which then refuses to boot at all). A [git worktree](https://git-scm.com/docs/git-worktree) avoids this entirely — it gives each branch line its own working directory and build artifacts while still sharing the same repository history as your existing clone, so nothing needs re-downloading.
 
 Run this from inside your existing clone (with `develop/v2` checked out):
 
@@ -205,7 +206,7 @@ git worktree list           # see every worktree and which branch it has checked
 git worktree remove <path>  # remove one you no longer need (must be clean - commit or stash first)
 ```
 
-See [`.github/copilot-instructions.md`](.github/copilot-instructions.md)'s "Two Umbraco majors, one repo" section for the full v2→v3 merge workflow, including which files are deliberately kept different between the two branches (`.gitattributes` `merge=ours` entries) and the post-merge checklist.
+See [`.github/copilot-instructions.md`](.github/copilot-instructions.md)'s "Two Umbraco majors, one repo" section for the full v2→v3→v4 merge workflow, including which files are deliberately kept different between the branches (`.gitattributes` `merge=ours` entries) and the post-merge checklist.
 
 ## Commit Messages
 
