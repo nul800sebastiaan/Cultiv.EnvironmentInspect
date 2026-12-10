@@ -1,12 +1,12 @@
 {
   "branches": [
-    "release/v3",
+    "release/v4",
     {
-      "name": "beta/v3",
+      "name": "beta/v4",
       "prerelease": "beta"
     },
     {
-      "name": "develop/v3",
+      "name": "develop/v4",
       "prerelease": "alpha"
     }
   ],
