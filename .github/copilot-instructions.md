@@ -421,6 +421,8 @@ If you modified both C# and TypeScript files, run BOTH checks.
 
 ## Two Umbraco majors, one repo
 
+> **Update:** there is now a third line, `develop/v4` / `release/v4` (Umbraco CMS 19, .NET 11), with its own worktree at `../Cultiv.EnvironmentInspect-v4`. It is merge-only like v3 and the chain is `develop/v2` → `develop/v3` → `develop/v4` (always `git merge`, never cherry-pick). Wherever this section says "v3", the same applies to v4 after merging v3 into it. The `merge=ours` files differ per line (v4: `net11.0`, Umbraco 19.x pins, backoffice 19.x). CI picks the .NET SDK per branch (`DOTNET_VERSION` in the workflows).
+
 This repo supports Umbraco CMS 17 (`develop/v2`/`release/v2`) and Umbraco CMS 18 (`develop/v3`/`release/v3`) from a single shared history — `develop/v3` was branched from `develop/v2` and almost all source is identical between them. `develop/v2` is where all ongoing feature/bugfix work happens; `develop/v3` is a **merge-only** target.
 
 ### Use a worktree, never `git checkout` in place

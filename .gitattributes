@@ -29,7 +29,7 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 
-# These files are supposed to always differ between the v2 (Umbraco 17) and v3 (Umbraco 18)
+# These files are supposed to always differ between the v2 (Umbraco 17), v3 (Umbraco 18) and v4 (Umbraco 19)
 # branch pairs - never merge their content, always keep the local branch's version. Requires
 # `git config merge.ours.driver true` once per clone/worktree (see .github/copilot-instructions.md).
 /.releaserc merge=ours
