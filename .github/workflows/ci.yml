@@ -7,7 +7,8 @@ concurrency:
 env:
   PATH_TO_EXTENSION: "Cultiv.EnvironmentInspect"
   PATH_TO_TESTSITE: "Cultiv.EnvironmentInspect.DemoSite"
-  DOTNET_VERSION: '10'
+  # v4 branch line (Umbraco 19) needs the .NET 11 SDK; v2/v3 stay on .NET 10
+  DOTNET_VERSION: ${{ contains(format('{0} {1}', github.ref_name, github.base_ref), '/v4') && '11' || '10' }}
 
 on:
   push:
@@ -22,6 +23,11 @@ on:
       - "beta/v3"
       - "feature/v3/**"
       - "hotfix/v3/**"
+      - "develop/v4"
+      - "release/v4"
+      - "beta/v4"
+      - "feature/v4/**"
+      - "hotfix/v4/**"
   pull_request:
     branches:
       - develop/v2
@@ -34,6 +40,11 @@ on:
       - beta/v3
       - feature/v3/**
       - hotfix/v3/**
+      - develop/v4
+      - release/v4
+      - beta/v4
+      - feature/v4/**
+      - hotfix/v4/**
   workflow_dispatch:
 
 jobs:
