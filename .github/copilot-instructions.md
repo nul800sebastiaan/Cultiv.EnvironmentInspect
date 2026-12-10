@@ -1,6 +1,6 @@
 # Cultiv.EnvironmentInspect Development Guidelines
 
-## Cross-Branch Workflow (v2 → v3) — Check This Every Time
+## Cross-Branch Workflow (v2 → v3 → v4) — Check This Every Time
 
 **Whenever you commit and push a change to `develop/v2`, before considering the task complete: stop and decide whether it also belongs on `develop/v3`.** The default answer is yes — almost all business logic is shared (see "Two Umbraco majors, one repo" below for the full merge workflow and the narrow exceptions, e.g. a fix that's genuinely Swashbuckle/Umbraco-17-only). Concretely: `cd` into the `../Cultiv.EnvironmentInspect-v3` worktree, `git merge develop/v2` (never `git cherry-pick` — it creates independent commits with no shared ancestry, so the same logical change gets re-flagged as a fresh conflict on every later merge), rebuild the Client if the merge touched `Client/src/**`, push `develop/v3`, wait for CI to go green, then fast-forward and push `release/v3` to match.
 
@@ -9,7 +9,7 @@
 Cultiv Environment Inspector is an Umbraco CMS package (v17+) that provides a dashboard in the Settings section showing all configuration values and their sources (appsettings.json, environment variables, Azure Key Vault, etc.).
 
 **Key Technologies:**
-- **Backend**: ASP.NET Core (net10.0), Umbraco CMS v17+, EF Core
+- **Backend**: ASP.NET Core (net10.0 on v2/v3, net11.0 on v4), Umbraco CMS 17 (v2) / 18 (v3) / 19 (v4), EF Core
 - **Frontend**: TypeScript, Lit (web components), Vite (in `/Client` folder)
 - **Database**: SQLite and SQL Server supported (migrations via EF Core)
 - **Build**: GitHub Actions CI/CD, NuGet package publishing
